@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Karta raqami</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;safe-area-inset:10px;background:#f7f78;color:#111;padding:24px;}
+.card{max-width:560px;margin:40px auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(17,17,17,0.08);padding:20px;}
+h1{font-size:18px;margin:0 0 10px}
+.number{font-family:monospace;font-size:20px;letter-spacing:2px;background:#f0f0f3;padding:12px;border-radius:8px;display:inline-block}
+.btn{display:inline-block;margin-left:12px;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;}
+.copy{background:#2563eb;color:white}
+.mask{background:#e5e7eb}
+.note{margin-top:12px;color:#555;font-size:13px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Karta raqami (nusxa olish uchun)</h1>
+<div>
+<span id="num" class="number">9860180104475413</span>
+<button class="btn copy" onclick="copyNum()">Nusxa olish</button>
+<button class="btn mask" onclick="toggleMask()">Yashirish</button>
+</div>
+<div class="note">Hushyor bo'ling — hech qachon CVV yoki OTPni yubormang.</div>
+</div>
+<script>
+let masked=false;
+function copyNum(){
+  const txt = document.getElementById('num').textContent;
+  navigator.clipboard.writeText(txt).then(()=>{ alert('Raqam nusxalandi'); }, ()=>{ prompt('Kechirasiz, brauzeringiz avtomatik nusxalashni qo\'llab-quvvatlamadi. Iltimos nusxa olish uchun Ctrl+C bilan tanlab oling:', txt); });
+}
+function toggleMask(){
+  const el = document.getElementById('num');
+  if(!masked){
+    el.textContent = el.textContent.replace(/.(?=.{4})/g,'*');
+    masked=true;
+  } else {
+    el.textContent = '9860180104475413';
+    masked=false;
+  }
+}
+</script>
+</body>
+</html>
